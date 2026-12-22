@@ -1,0 +1,16 @@
+services:
+  mongo:
+    image: mongo:8
+    volumes: [mongo-data:/data/db]
+  app:
+    build: .
+    depends_on: [mongo]
+    restart: on-failure
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      HOST: 0.0.0.0
+      MONGO_URI: mongodb://mongo:27017
+      ADMIN_USER: admin
+      ADMIN_PASSWORD: changeme123
+volumes:
+  mongo-data:
